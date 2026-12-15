@@ -46,8 +46,20 @@ function addTask() {
 
 function handleTaskListClick(event) {
     if (event.target.classList.contains("deleteBtn")) {
-        event.target.closest("li").remove();
-        saveTasks();
+        var card = event.target.closest("li");
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            card.remove();
+            saveTasks();
+            return;
+        }
+
+        card.classList.add("task-falling");
+
+        card.addEventListener("animationend", function() {
+            card.remove();
+            saveTasks();
+        }, { once: true });
     } else if (event.target.tagName === "SPAN") {
         event.target.classList.toggle("completed");
         saveTasks();
