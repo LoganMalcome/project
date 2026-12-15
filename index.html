@@ -5,15 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>My Empty HTML Page</title>
+    <title>Task List</title>
 </head>
 <body>
-    <!-- Input field to enter a task -->
-    <input type="text" id="taskInput" placeholder="Enter a task">
-    <!-- Button to add task --> 
-    <button id="addTaskBtn">Add Task</button>
-    <!-- Unordered list to display tasks -->
-    <ul id="taskList"></ul>
+    <header class="app-header">
+        <div class="header-inner">
+            <div>
+                <p class="eyebrow">Daily planner</p>
+                <h1>My Tasks</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-shell">
+        <section class="task-panel" aria-labelledby="task-heading">
+            <h2 id="task-heading">Today</h2>
+
+            <div class="task-entry">
+                <label class="visually-hidden" for="taskInput">New task</label>
+                <input type="text" id="taskInput" placeholder="What needs to be done?">
+                <button type="button" id="addTaskBtn">Add task</button>
+            </div>
+
+            <ul id="taskList" aria-live="polite"></ul>
+        </section>
+    </main>
+
     <script src="app.js"></script>
 </body>
 </html>

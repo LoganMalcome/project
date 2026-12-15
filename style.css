@@ -1,32 +1,221 @@
-/* Centre the content and add spacing */ 
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Inter, Arial, sans-serif;
+    color: #172033;
+    background: #f4f6fb;
+}
+
 body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        linear-gradient(135deg, rgba(99, 102, 241, 0.06), transparent 45%),
+        #f4f6fb;
+}
+
+/* Centre the page layout and outside-grid elements */
+.app-header {
+    border-bottom: 1px solid #e5e8f0;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.header-inner {
+    width: min(720px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 28px 0 24px;
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: #69708a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 5vw, 2.35rem);
+    letter-spacing: -0.04em;
+}
+
+.app-shell {
+    width: min(720px, calc(100% - 40px));
+    margin: 40px auto;
+}
+
+.task-panel {
+    overflow: hidden;
+    border: 1px solid #e4e7ef;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 14px 40px rgba(23, 32, 51, 0.08);
+}
+
+.task-panel h2 {
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.task-entry {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    gap: 10px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #edf0f5;
 }
 
 /* Style the input field */
 input[type="text"] {
-    padding: 10px;
-    width: 300px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    margin-bottom: 10px;
+    min-width: 0;
+    flex: 1;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #d8ddea;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #172033;
+    font: inherit;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
 }
+
+input[type="text"]:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
 /* Make the Add button blue with rounded corners */
 button {
-    padding: 10px 20px;
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: #6366f1;
+    color: #ffffff;
     cursor: pointer;
+    font: inherit;
+    font-weight: 700;
 }
+
+.task-entry button {
+    height: 46px;
+    padding: 0 18px;
+}
+
 /* Add hover effect to the button */
 button:hover {
-    background-color: #0056b3;
+    background: #4f46e5;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.25);
+    outline-offset: 2px;
+}
+
+#taskList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 16px 24px 20px;
+    list-style: none;
+}
+
+#taskList:empty {
+    min-height: 1px;
+    padding: 0;
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 12px 12px 12px 16px;
+    border: 1px solid #e7e9f1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(23, 32, 51, 0.06);
+}
+
+#taskList li:last-child {
+    border-bottom: 1px solid #e7e9f1;
+}
+
+#taskList li span {
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+    line-height: 1.45;
+}
+
+#taskList li span.completed {
+    color: #98a0b3;
+    text-decoration: line-through;
+}
+
+.deleteBtn {
+    padding: 8px 11px;
+    background: transparent;
+    color: #9a6070;
+    font-size: 0.82rem;
+}
+
+.deleteBtn:hover {
+    background: #fff1f3;
+    color: #b91c1c;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .header-inner,
+    .app-shell {
+        width: calc(100% - 28px);
+    }
+
+    .header-inner {
+        padding: 22px 0 18px;
+    }
+
+    .app-shell {
+        margin: 20px auto;
+    }
+
+    .task-entry {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .task-panel h2 {
+        padding: 18px 14px 14px;
+    }
+
+    #taskList {
+        padding: 6px 14px 12px;
+    }
+
+    .task-entry button {
+        width: 100%;
+    }
 }
